@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ExpenseAI | Smart Expense Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+
+            <span>
+                Expense<span class="highlight">AI</span>
+            </span>
+        </div>
+
+        <button class="new-chat-btn"
+                onclick="clearChat()">
+
+            ＋ New Chat
+
+        </button>
+
+        <div class="sidebar-section">
+
+            <p class="section-label">WORKSPACE</p>
+
+            <div class="nav-item active">
+                ◈ Expense Assistant
+            </div>
+
+            <div class="nav-item"
+                 onclick="loadExpenses()">
+
+                ▤ Expense History
+
+            </div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="status-dot"></div>
+
+            AI Assistant Online
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="breadcrumb">
+                    WORKSPACE / ASSISTANT
+                </p>
+
+                <h2>Expense Assistant</h2>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="online-badge">
+                    ● System Online
+                </span>
+
+                <div class="profile">U</div>
+
+            </div>
+
+        </header>
+
+
+        <div class="dashboard">
+
+
+            <!-- CHAT PANEL -->
+
+            <section class="chat-panel">
+
+                <div class="chat-heading">
+
+                    <div class="bot-avatar">✦</div>
+
+                    <div>
+
+                        <h3>AI Expense Assistant</h3>
+
+                        <p>Smart Expense Tracking Assistant</p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="chatMessages"
+                     class="chat-messages">
+
+                    <div class="message bot-message">
+
+                        <div class="message-avatar">✦</div>
+
+                        <div class="message-content">
+
+                            <p>
+                                Hello! I'm your Expense Assistant.
+                            </p>
+
+                            <p>
+                                Tell me about your spending.
+                                I'll identify the amount and category
+                                and save your expense.
+                            </p>
+
+                            <div class="suggestions">
+
+                                <button onclick="useSuggestion('I spent 250 on lunch')">
+                                    🍔 Food expense
+                                </button>
+
+                                <button onclick="useSuggestion('I paid 150 for an auto ride')">
+                                    🚕 Transport expense
+                                </button>
+
+                                <button onclick="useSuggestion('I spent 1200 on shopping')">
+                                    🛍️ Shopping expense
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chat-input-area">
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="text"
+                            id="userInput"
+                            placeholder="Describe your expense..."
+                            autocomplete="off"
+                        >
+
+                        <button id="sendButton"
+                                onclick="sendMessage()">
+
+                            ➤
+
+                        </button>
+
+                    </div>
+
+                    <p class="input-hint">
+                        Enter your expense and press Enter to send.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT PANEL -->
+
+            <aside class="right-panel">
+
+                <div class="panel-heading">
+
+                    <h3>Expense Overview</h3>
+
+                    <span class="live-label">LIVE</span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p>Total Expenses</p>
+
+                    <h2 id="totalAmount">₹0.00</h2>
+
+                    <span class="stat-caption">
+                        Your recorded spending
+                    </span>
+
+                </div>
+
+
+                <div class="stat-row">
+
+                    <div class="small-stat">
+
+                        <p>Transactions</p>
+
+                        <h2 id="totalCount">0</h2>
+
+                    </div>
+
+                    <div class="small-stat">
+
+                        <p>Categories</p>
+
+                        <h2 id="categoryCount">0</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="category-card">
+
+                    <h3>Category Breakdown</h3>
+
+                    <div id="categoryList">
+
+                        <p class="empty-state">
+                            No expenses recorded yet.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recent-card">
+
+                    <h3>Recent Expenses</h3>
+
+                    <div id="recentExpenses">
+
+                        <p class="empty-state">
+                            Your expenses will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <footer>
+
+            <span>ExpenseAI</span>
+
+            · Smart expense tracking system
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
